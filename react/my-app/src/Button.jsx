@@ -1,18 +1,35 @@
+import React, { useState } from 'react';
+
 function Button() {
-    let count = 0;
-    const click = (name) => {
-        if (count < 3) {
-            count++;
-            console.log(`${name} you clicked me ${count}`);
-        } else {
-            console.log(`${name} stop clicking me`);
-        };
+    const [name, setName] = useState("hello");
+    const [age, setAge] = useState(0);
+    const incrementAge = () => {
+        setAge(age + 1);
+    }
+    const updatename = () => {
+        setName("dilan");
     }
 
-    const handleClick = (e) => e.target.textContent = "pkayo";
+    const resetAge = () => {
+        setAge(0);
+
+    }
+    const decrementAge = () => {
+        setAge(age - 1);
+    }
 
     return (
-        <button onClick={(e) => handleClick(e)}>click me</button>
-    );
+        <div>
+            <p>Name:{name}</p>
+            <button onClick={updatename}>setnam</button>
+
+            <p>Age : {age}</p>
+            <button onClick={incrementAge}>increment Age</button>
+            <button onClick={resetAge}>reset Age</button>
+            <button onClick={decrementAge}>decrement Age</button>
+        </div>
+
+    )
+
 }
-export default Button;
+export default Button
