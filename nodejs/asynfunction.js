@@ -10,6 +10,9 @@ async function readFile() {
     }
 
 }
-console.log("start");
-readFile();
-console.log("end");
+async function run() {
+    console.log("start");
+    await readFile();
+    console.log("end");
+}
+run();
